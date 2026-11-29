@@ -144,6 +144,7 @@ function App() {
           player={state.player}
           enemy={state.enemy}
           reveal={debugReveal || trackerReveal}
+          showFullBoard={trackerReveal && state.turns === 0}
           lightsOut={lightsOut}
           trackerNearPlayer={trackerNearPlayer}
           paused={trackerReveal || Boolean(state.strikeZone)}

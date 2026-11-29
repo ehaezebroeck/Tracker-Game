@@ -3,14 +3,18 @@ import { GRID_SIZE, isOrthogonalNeighbor } from '../logic/gameReducer'
 const ROWS = Array.from({ length: GRID_SIZE }, (_, index) => GRID_SIZE - 1 - index)
 const COLS = Array.from({ length: GRID_SIZE }, (_, index) => index)
 
-export default function Grid({ player, enemy, reveal, lightsOut, trackerNearPlayer, paused, flash, bloodTrail, strikeZone, status, onCellClick }) {
+export default function Grid({ player, enemy, reveal, showFullBoard, lightsOut, trackerNearPlayer, paused, flash, bloodTrail, strikeZone, status, onCellClick }) {
   const gridClass = status === 'gameover'
     ? 'grid lights-out game-over-grid'
     : lightsOut
       ? 'grid lights-out'
-      : trackerNearPlayer
-      ? 'grid tracker-near-player flashlight'
-      : 'grid flashlight'
+      : [
+          'grid',
+          trackerNearPlayer ? 'tracker-near-player' : '',
+          showFullBoard ? '' : 'flashlight',
+        ]
+          .filter(Boolean)
+          .join(' ')
   const flashlightX = ((player.x + 0.5) / GRID_SIZE) * 100
   const flashlightY = ((GRID_SIZE - player.y - 0.5) / GRID_SIZE) * 100
 
