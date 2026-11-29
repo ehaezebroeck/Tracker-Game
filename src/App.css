@@ -36,6 +36,7 @@
 }
 
 .tracker-title {
+  color: #050505;
   -webkit-text-stroke: 3px #8f1d2c;
   paint-order: stroke fill;
 }
@@ -51,7 +52,7 @@
 }
 
 .tracker-found {
-  color: #8f1d2c;
+  color: #050505;
 }
 
 .tagline.threat-hidden,
