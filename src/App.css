@@ -193,11 +193,11 @@ button:disabled {
   width: min(100%, 100cqh);
   grid-template-columns: repeat(10, 1fr);
   aspect-ratio: 1;
-  gap: 4px;
-  padding: 6px;
+  gap: clamp(2px, min(1.36cqw, 1.36cqh), 7px);
+  padding: clamp(4px, min(2.05cqw, 2.05cqh), 11px);
   background: #111111;
   border: 1px solid #303030;
-  border-radius: 14px;
+  border-radius: clamp(10px, min(4.75cqw, 4.75cqh), 25px);
 }
 
 .grid.flashlight {
@@ -242,6 +242,7 @@ button:disabled {
   z-index: 7;
   background: #8f1d2c;
   box-shadow: none;
+  border-radius: var(--cell-radius);
 }
 
 .grid.flashlight .cell-blood-trail::after {
@@ -250,6 +251,7 @@ button:disabled {
   z-index: 8;
   inset: 0;
   background: #8f1d2c;
+  border-radius: inherit;
   pointer-events: none;
 }
 
@@ -283,13 +285,15 @@ button:disabled {
 .cell.cell-blood-trail:disabled {
   background: #8f1d2c !important;
   box-shadow: none;
+  border-radius: var(--cell-radius);
 }
 
 .cell {
   position: relative;
   padding: 0;
   border: 0;
-  border-radius: 5px;
+  --cell-radius: clamp(3px, min(1.7cqw, 1.7cqh), 9px);
+  border-radius: var(--cell-radius);
   background: #242424;
   min-width: 0;
   min-height: 0;
@@ -375,7 +379,7 @@ button:disabled {
   padding: 1rem;
   text-align: center;
   background: rgba(8, 8, 8, 0.55);
-  border-radius: 14px;
+  border-radius: clamp(10px, min(4.75cqw, 4.75cqh), 25px);
   z-index: 20;
 }
 
